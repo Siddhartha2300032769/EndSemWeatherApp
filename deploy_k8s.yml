@@ -1,0 +1,9 @@
+---
+- name: Deploy Weather App to Kubernetes
+  hosts: localhost
+  tasks:
+
+  - name: Apply Kubernetes manifests
+    kubernetes.core.k8s:
+      state: present
+      src: "./k8s/"

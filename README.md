@@ -35,7 +35,7 @@ A full-stack weather dashboard application with user authentication, weather dat
 
 3. **Access the application**
    - Frontend: http://localhost:3000
-   - Backend API: http://localhost:8080
+   - Backend API: http://localhost:8088
    - MySQL: localhost:3307
 
 4. **Stop services**
@@ -88,7 +88,7 @@ A full-stack weather dashboard application with user authentication, weather dat
 
 3. **Access the application**
    - Frontend: http://localhost:3000
-   - Backend API: http://localhost:8080
+   - Backend API: http://localhost:8088
 
 ## Environment Configuration
 
@@ -159,7 +159,7 @@ npm run build
    - Verify database exists
 
 2. **Port conflicts**
-   - Backend uses port 8080
+   - Backend uses port 8088
    - Frontend uses port 3000
    - MySQL uses port 3306 (local) or 3307 (Docker)
 

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weather-backend
+  namespace: weather
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: weather-backend
+  template:
+    metadata:
+      labels:
+        app: weather-backend
+    spec:
+      containers:
+      - name: backend
+        image: siddhartha2300032769/weather-backend:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8088
+        env:
+        - name: DB_HOST
+          value: "mysql"
+
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:mysql://mysql:3306/weatherdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+
+        - name: SPRING_DATASOURCE_USERNAME
+          value: root
+
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: mysql-root-password
+
+        - name: SERVER_PORT
+          value: "8088"
